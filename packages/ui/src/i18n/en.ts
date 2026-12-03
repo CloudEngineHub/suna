@@ -9334,6 +9334,7 @@ const catalog = {
     "typeLocal": "Local",
     "typeTollFree": "Toll-free",
     "areaCode": "Area code",
+    "areaCodePlaceholder": "e.g. 415",
     "search": "Search",
     "noMatches": "No numbers match. Try another area code.",
     "pickNumber": "Pick a number",
@@ -9372,7 +9373,9 @@ const catalog = {
     "heroAddAnother": "Add another number",
     "heroStatus": "Live",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "priceLine": "{monthly} a month, {setup} to set up",
+    "priceMonthly": "{monthly} a month"
   },
   "connectorPolicySets": {
     "rulesFor": "Rules for",

@@ -26028,6 +26028,7 @@
     "typeLocal": "Local",
     "typeTollFree": "Gratuit",
     "areaCode": "Indicatif régional",
+    "areaCodePlaceholder": "ex. 415",
     "search": "Rechercher",
     "noMatches": "Aucun numéro ne correspond. Essayez un autre indicatif.",
     "pickNumber": "Choisir un numéro",
@@ -26066,7 +26067,9 @@
     "heroAddAnother": "Ajouter un autre numéro",
     "heroStatus": "Actif",
     "cancel": "Annuler",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "priceLine": "{monthly} par mois, {setup} de mise en service",
+    "priceMonthly": "{monthly} par mois"
   },
   "connectorPolicySets": {
     "rulesFor": "Règles pour",

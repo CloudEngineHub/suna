@@ -26028,6 +26028,7 @@
     "typeLocal": "Lokal",
     "typeTollFree": "Gebührenfrei",
     "areaCode": "Vorwahl",
+    "areaCodePlaceholder": "z. B. 415",
     "search": "Suchen",
     "noMatches": "Keine passenden Nummern. Versuche eine andere Vorwahl.",
     "pickNumber": "Nummer wählen",
@@ -26066,7 +26067,9 @@
     "heroAddAnother": "Weitere Nummer hinzufügen",
     "heroStatus": "Aktiv",
     "cancel": "Abbrechen",
-    "save": "Speichern"
+    "save": "Speichern",
+    "priceLine": "{monthly} pro Monat, {setup} Einrichtung",
+    "priceMonthly": "{monthly} pro Monat"
   },
   "connectorPolicySets": {
     "rulesFor": "Regeln für",

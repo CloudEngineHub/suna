@@ -26028,6 +26028,7 @@
     "typeLocal": "Lokalni",
     "typeTollFree": "Besplatni",
     "areaCode": "Pozivni broj",
+    "areaCodePlaceholder": "npr. 415",
     "search": "Pretraži",
     "noMatches": "Nema odgovarajućih brojeva. Probaj drugi pozivni broj.",
     "pickNumber": "Izaberi broj",
@@ -26066,7 +26067,9 @@
     "heroAddAnother": "Dodaj još jedan broj",
     "heroStatus": "Aktivan",
     "cancel": "Otkaži",
-    "save": "Sačuvaj"
+    "save": "Sačuvaj",
+    "priceLine": "{monthly} mesečno, {setup} za aktivaciju",
+    "priceMonthly": "{monthly} mesečno"
   },
   "connectorPolicySets": {
     "rulesFor": "Правила за",
