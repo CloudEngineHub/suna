@@ -1433,7 +1433,8 @@
         "turnOff": "Disattiva"
       },
       "wip": "Work in progress",
-      "wipNote": "Non ancora consigliato: può cambiare o smettere di funzionare."
+      "wipNote": "Non ancora consigliato: può cambiare o smettere di funzionare.",
+      "onCount": "{on} su {total} attive"
     },
     "plan": {
       "managedByAdmin": "Gestito da un amministratore del workspace",

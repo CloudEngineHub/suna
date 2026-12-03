@@ -1433,7 +1433,8 @@
         "turnOff": "オフにする"
       },
       "wip": "Work in progress",
-      "wipNote": "まだ推奨しません。変更されたり動作しなくなったりする可能性があります。"
+      "wipNote": "まだ推奨しません。変更されたり動作しなくなったりする可能性があります。",
+      "onCount": "{total} 件中 {on} 件がオン"
     },
     "plan": {
       "managedByAdmin": "ワークスペース管理者が管理",

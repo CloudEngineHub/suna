@@ -933,7 +933,8 @@ const catalog = {
         "turnOff": "Turn off"
       },
       "wip": "Work in progress",
-      "wipNote": "Not recommended yet: it can change or break."
+      "wipNote": "Not recommended yet: it can change or break.",
+      "onCount": "{on} of {total} on"
     },
     "credits": {
       "loadFailed": "Could not load this workspace.",
