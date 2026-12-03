@@ -2550,7 +2550,22 @@ const catalog = {
       "browse": "Browse all apps",
       "readFailed": "The workspace's apps could not be read.",
       "loading": "Loading apps…",
-      "loadMore": "Show more apps"
+      "loadMore": "Show more apps",
+      "signInUnavailable": "{name} has no one-click sign-in. Add it from Browse all apps.",
+      "signInFailed": "Signing in to {name} did not finish. Try again."
+    },
+    "invite": {
+      "title": "Invite your team",
+      "description": "Teammates share this workspace's agents, skills and memory. Each one gets an email to join.",
+      "label": "Teammate emails",
+      "placeholder": "Emails, separated by commas",
+      "send": "Invite",
+      "sent": "Invited",
+      "meta": "Joins as a member",
+      "invalid": "Not an email: {value}",
+      "empty": "Type at least one email.",
+      "already": "These emails are already invited.",
+      "failed": "{email}: {reason}"
     },
     "finish": {
       "cta": "Open workspace",

@@ -4165,7 +4165,22 @@
       "browse": "Alle Apps ansehen",
       "readFailed": "Die Apps des Workspace konnten nicht gelesen werden.",
       "loading": "Apps werden geladen…",
-      "loadMore": "Weitere Apps anzeigen"
+      "loadMore": "Weitere Apps anzeigen",
+      "signInUnavailable": "{name} bietet keine Anmeldung mit einem Klick. Füge es über „Alle Apps durchsuchen“ hinzu.",
+      "signInFailed": "Die Anmeldung bei {name} wurde nicht abgeschlossen. Versuche es erneut."
+    },
+    "invite": {
+      "title": "Lade dein Team ein",
+      "description": "Teammitglieder teilen die Agenten, Skills und das Gedächtnis dieses Workspace. Jede Person erhält eine E-Mail zum Beitreten.",
+      "label": "E-Mails der Teammitglieder",
+      "placeholder": "E-Mails, durch Kommas getrennt",
+      "send": "Einladen",
+      "sent": "Eingeladen",
+      "meta": "Tritt als Mitglied bei",
+      "invalid": "Keine E-Mail: {value}",
+      "empty": "Gib mindestens eine E-Mail ein.",
+      "already": "Diese E-Mails sind bereits eingeladen.",
+      "failed": "{email}: {reason}"
     },
     "finish": {
       "cta": "Workspace öffnen",

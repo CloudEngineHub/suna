@@ -4165,7 +4165,22 @@
       "browse": "Ver todos os apps",
       "readFailed": "Não foi possível ler os apps do workspace.",
       "loading": "A carregar apps…",
-      "loadMore": "Mostrar mais apps"
+      "loadMore": "Mostrar mais apps",
+      "signInUnavailable": "{name} não tem login com um clique. Adicione-o em Ver todos os apps.",
+      "signInFailed": "O login em {name} não foi concluído. Tente novamente."
+    },
+    "invite": {
+      "title": "Convide sua equipe",
+      "description": "Seus colegas compartilham os agentes, skills e a memória deste workspace. Cada um recebe um e-mail para entrar.",
+      "label": "E-mails dos colegas",
+      "placeholder": "E-mails, separados por vírgulas",
+      "send": "Convidar",
+      "sent": "Convidado",
+      "meta": "Entra como membro",
+      "invalid": "Não é um e-mail: {value}",
+      "empty": "Digite pelo menos um e-mail.",
+      "already": "Esses e-mails já foram convidados.",
+      "failed": "{email}: {reason}"
     },
     "finish": {
       "cta": "Abrir workspace",

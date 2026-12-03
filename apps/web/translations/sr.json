@@ -4165,7 +4165,22 @@
       "browse": "Прегледај све апликације",
       "readFailed": "Апликације радног простора нису могле да се прочитају.",
       "loading": "Učitavanje aplikacija…",
-      "loadMore": "Prikaži još aplikacija"
+      "loadMore": "Prikaži još aplikacija",
+      "signInUnavailable": "{name} nema prijavu jednim klikom. Dodajte ga preko Pregledaj sve aplikacije.",
+      "signInFailed": "Prijava na {name} nije završena. Pokušajte ponovo."
+    },
+    "invite": {
+      "title": "Pozovite svoj tim",
+      "description": "Članovi tima dele agente, veštine i memoriju ovog workspace-a. Svako dobija e-poruku za pridruživanje.",
+      "label": "E-adrese članova tima",
+      "placeholder": "E-adrese, odvojene zarezima",
+      "send": "Pozovi",
+      "sent": "Pozvan",
+      "meta": "Pridružuje se kao član",
+      "invalid": "Nije e-adresa: {value}",
+      "empty": "Unesite bar jednu e-adresu.",
+      "already": "Ove e-adrese su već pozvane.",
+      "failed": "{email}: {reason}"
     },
     "finish": {
       "cta": "Отвори радни простор",
