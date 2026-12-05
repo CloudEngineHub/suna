@@ -2267,7 +2267,9 @@
     "addFavorite": "Aggiungi {model} ai preferiti",
     "removeFavorite": "Rimuovi {model} dai preferiti",
     "groups": "Gruppi di modelli",
-    "thinking": "Ragionamento"
+    "thinking": "Ragionamento",
+    "loadFailed": "Impossibile caricare i modelli",
+    "retry": "Riprova"
   },
   "sessionScope": {
     "resetDefault": "Ripristina predefinito",
