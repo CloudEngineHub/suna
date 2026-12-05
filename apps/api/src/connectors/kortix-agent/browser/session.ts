@@ -57,7 +57,7 @@ import { metadataMerge, projectsView, updateProjectRowsReturning } from '../../.
 import { BrowserAccountError, closeForCaller, requireFunded } from './accounts';
 import { CAPTCHA_CREATE_FIELD, captchaViewOf, type CaptchaView } from './captcha';
 import { type BrowserRequest, notifyBrowserRequestEnded, readBrowserRequest, saveBrowserRequest, takeBrowserRequest } from './handoff';
-import { asksForWebsite } from './intent';
+import { asksForWebsite } from '@kortix/api-contract/browser-intent';
 import { placeNextToBoxes } from './placement';
 import * as platinum from './platinum';
 import { type BrowserSettings, DEFAULT_BROWSER_SETTINGS, browserCreateFields, settingsFromStored, settingsToStored } from './settings';
@@ -691,6 +691,9 @@ export async function closeSessionBrowser(input: { projectId: string; sessionId:
     .limit(1);
   if (!run || run.closedAt) return { closed: false };
   if (run.purpose === 'session') {
+    // agent-browser closes the browser it leaves when it relaunches into a Browser account the session opened:
+    // that browser is parked (parkOwnSessionBrowser), and closing the account returns to it.
+    if (await accountForSession(input.projectId, input.sessionId)) return { closed: false };
     await closeOwnRun(run, 'closed', { deleteBrowser: true });
     return { closed: true };
   }
@@ -1110,7 +1113,9 @@ export async function sweepSessionBrowsers(limit = 100): Promise<SessionBrowserS
         }
         continue;
       }
-      if (boxStatus !== 'active' && boxStatus !== 'provisioning') {
+      // A prewarm starts the browser with the prompt, before the session's box row exists or while a stopped box
+      // resumes: a run younger than a create's own deadline is not taken for a session that ended.
+      if (boxStatus !== 'active' && boxStatus !== 'provisioning' && now - run.openedAt.getTime() > PENDING_ABANDON_MS) {
         await closeOwnRun(run, 'session_ended', { deleteBrowser: true });
         result.closed += 1;
         continue;
