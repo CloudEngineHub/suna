@@ -52,7 +52,7 @@ const COMMANDS = {
   schema: ['Print the `kortix.yaml` JSON Schema.', '[Check and validate](#check-and-validate)'],
   config: [
     'The config (`kortix.yaml` and the files it names) as local files: `pull`, edit, `push`. On a config volume, `push` saves one version; in git, it pushes your session branch and opens a change request. Also `status`, `log`, `diff` and `restore`.',
-    '[Config comes from the base branch](#config-comes-from-the-base-branch)',
+    '[Config versions](#config-versions)',
   ],
   agents: ['The default agent, model pins, scope and the full agent config.', '[Agents](/docs/guide#agents)'],
   tools: ['List the tools sessions get; `eject` copies a Kortix tool into the project so you can change it.', '[Agents](/docs/guide#agents)'],
