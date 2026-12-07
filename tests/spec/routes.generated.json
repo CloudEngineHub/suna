@@ -1,7 +1,7 @@
 {
   "generatedAt": "static",
-  "count": 2030,
-  "aliases": 808,
+  "count": 2032,
+  "aliases": 809,
   "routes": [
     {
       "method": "GET",
@@ -5007,6 +5007,11 @@
       "aliasOf": "/v1/workspaces/:workspaceId/sessions/:sessionId/previews"
     },
     {
+      "method": "POST",
+      "path": "/v1/projects/:workspaceId/sessions/:sessionId/prompt-timings",
+      "aliasOf": "/v1/workspaces/:workspaceId/sessions/:sessionId/prompt-timings"
+    },
+    {
       "method": "GET",
       "path": "/v1/projects/:workspaceId/sessions/:sessionId/prompts",
       "aliasOf": "/v1/workspaces/:workspaceId/sessions/:sessionId/prompts"
@@ -8458,6 +8463,10 @@
     {
       "method": "GET",
       "path": "/v1/workspaces/:workspaceId/sessions/:sessionId/previews"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/workspaces/:workspaceId/sessions/:sessionId/prompt-timings"
     },
     {
       "method": "GET",
