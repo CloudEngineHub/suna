@@ -28784,7 +28784,12 @@
     "askClarification": "Pedir esclarecimento",
     "clarificationFailed": "Não foi possível enviar o esclarecimento. Tente novamente.",
     "discussionLabel": "Discutir a pergunta sem responder",
-    "sendClarification": "Enviar esclarecimento"
+    "sendClarification": "Enviar esclarecimento",
+    "continue": "Continuar",
+    "skip": "Pular",
+    "needsInput": "Precisa da sua resposta",
+    "skipNote": "O agente decide o que você pular.",
+    "selectAll": "Selecione todas as opções aplicáveis"
   },
   "appCreate": {
     "title": "Criar um aplicativo",

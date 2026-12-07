@@ -28784,7 +28784,12 @@
     "askClarification": "Chiedi un chiarimento",
     "clarificationFailed": "Impossibile inviare la richiesta di chiarimento. Riprova.",
     "discussionLabel": "Discuti la domanda senza rispondere",
-    "sendClarification": "Invia chiarimento"
+    "sendClarification": "Invia chiarimento",
+    "continue": "Continua",
+    "skip": "Salta",
+    "needsInput": "Serve la tua risposta",
+    "skipNote": "L’agente decide ciò che salti.",
+    "selectAll": "Seleziona tutte le opzioni pertinenti"
   },
   "appCreate": {
     "title": "Crea un'app",

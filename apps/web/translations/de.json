@@ -28784,7 +28784,12 @@
     "askClarification": "Nachfragen",
     "clarificationFailed": "Nachfrage konnte nicht gesendet werden. Versuche es erneut.",
     "discussionLabel": "Die Frage besprechen, ohne sie zu beantworten",
-    "sendClarification": "Nachfrage senden"
+    "sendClarification": "Nachfrage senden",
+    "continue": "Weiter",
+    "skip": "Überspringen",
+    "needsInput": "Braucht deine Eingabe",
+    "skipNote": "Was du überspringst, entscheidet der Agent.",
+    "selectAll": "Wähle alles Zutreffende"
   },
   "appCreate": {
     "title": "App erstellen",
