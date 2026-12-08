@@ -14,6 +14,9 @@ const calls = {
 let trialResult: { status: 'checkout_created'; checkout_url: string } | { status: 'unavailable' } = { status: 'unavailable' };
 let subscriptionStatus = 'no_subscription';
 let sessionCreateError: { code?: string } | null = null;
+/** What each `listWorkspaces` call answers, in order; the last one repeats. */
+let workspaceLists: Array<Array<{ account_id: string; project_id: string; metadata?: Record<string, unknown> }>> = [[]];
+let listCalls = 0;
 
 const sdk = await import('@kortix/sdk');
 mock.module('@kortix/sdk', () => ({
@@ -32,6 +35,7 @@ mock.module('@kortix/sdk', () => ({
   setWorkspaceOnboardingComplete: async (projectId: string) => {
     calls.onboarded.push(projectId);
   },
+  listWorkspaces: async () => workspaceLists[Math.min(listCalls++, workspaceLists.length - 1)],
 }));
 
 const storage = new Map<string, string>();
@@ -45,7 +49,7 @@ Object.assign(globalThis, {
   },
 });
 
-const { finishSignupTrialReturn, onboardingSessionId, openSignupTrialCheckout } = await import('./signup-trial');
+const { finishSignupTrialReturn, onboardingSessionId, openSignupTrialCheckout, settleSignupTrialWorkspace } = await import('./signup-trial');
 
 const FAST = { attempts: 2, intervalMs: 0 };
 
@@ -55,6 +59,8 @@ beforeEach(() => {
   trialResult = { status: 'unavailable' };
   subscriptionStatus = 'no_subscription';
   sessionCreateError = null;
+  workspaceLists = [[]];
+  listCalls = 0;
 });
 
 describe('openSignupTrialCheckout', () => {
@@ -75,6 +81,57 @@ describe('openSignupTrialCheckout', () => {
   test('no trial for this workspace: false, no navigation, nothing marked', async () => {
     expect(await openSignupTrialCheckout('p1', 'acc-1')).toBe(false);
     expect(calls.assigned).toEqual([]);
+    expect(calls.onboarded).toEqual([]);
+  });
+});
+
+describe('settleSignupTrialWorkspace', () => {
+  test('back from Checkout before the workspace exists: waits for it, then stamps it onboarded (KRTX-5522)', async () => {
+    workspaceLists = [[], [{ account_id: 'other', project_id: 'p0' }], [{ account_id: 'acc-1', project_id: 'p1' }]];
+    expect(await settleSignupTrialWorkspace('acc-1', { attempts: 3, intervalMs: 0 })).toBe('p1');
+    expect(listCalls).toBe(3);
+    expect(calls.onboarded).toEqual(['p1']);
+  });
+
+  test("by account: a reload's second create can hold the account's one workspace under another id", async () => {
+    workspaceLists = [[{ account_id: 'acc-1', project_id: 'p-reload' }]];
+    expect(await settleSignupTrialWorkspace('acc-1', FAST)).toBe('p-reload');
+  });
+
+  test('an onboarded workspace is not stamped again', async () => {
+    workspaceLists = [[{ account_id: 'acc-1', project_id: 'p1', metadata: { onboarding_completed_at: '2026-12-08T00:00:00Z' } }]];
+    expect(await settleSignupTrialWorkspace('acc-1', FAST)).toBe('p1');
+    expect(calls.onboarded).toEqual([]);
+  });
+
+  const PENDING = { git: { seed: { seeded: false, expected: true, reason: 'pending' } } };
+  const SEEDED = { git: { seed: { seeded: true, expected: true, reason: 'seeded' } } };
+
+  test('a workspace still seeding (row inserted, no manifest yet) is waited for, then stamped once seeded', async () => {
+    workspaceLists = [
+      [{ account_id: 'acc-1', project_id: 'p1', metadata: PENDING }],
+      [{ account_id: 'acc-1', project_id: 'p1', metadata: SEEDED }],
+    ];
+    expect(await settleSignupTrialWorkspace('acc-1', { attempts: 3, intervalMs: 0 })).toBe('p1');
+    expect(listCalls).toBe(2);
+    expect(calls.onboarded).toEqual(['p1']);
+  });
+
+  test('a seed that fails deletes the row: never returned or stamped, null when nothing replaces it', async () => {
+    workspaceLists = [[{ account_id: 'acc-1', project_id: 'p1', metadata: PENDING }], []];
+    expect(await settleSignupTrialWorkspace('acc-1', { attempts: 3, intervalMs: 0 })).toBeNull();
+    expect(calls.onboarded).toEqual([]);
+  });
+
+  test('a workspace never leaving its seed in time: null, nothing stamped', async () => {
+    workspaceLists = [[{ account_id: 'acc-1', project_id: 'p1', metadata: PENDING }]];
+    expect(await settleSignupTrialWorkspace('acc-1', FAST)).toBeNull();
+    expect(calls.onboarded).toEqual([]);
+  });
+
+  test('no workspace in time (the provision failed): null, nothing stamped', async () => {
+    expect(await settleSignupTrialWorkspace('acc-1', FAST)).toBeNull();
+    expect(listCalls).toBe(2);
     expect(calls.onboarded).toEqual([]);
   });
 });
