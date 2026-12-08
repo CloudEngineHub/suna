@@ -1886,6 +1886,10 @@ const catalog = {
   "threads": {
     "title": "Threads",
     "scrollToBottom": "Scroll to bottom",
+    "scrollToLatestAnswer": "{count, plural, =1 {Answer question} other {Answer # questions}}",
+    "scrollToLatestPermission": "Approve action",
+    "scrollToLatestAccess": "Allow access",
+    "scrollToLatestWorking": "Scroll to the latest. The agent is working",
     "newThread": "New Thread",
     "sendMessage": "Send message",
     "queueList": "Waiting messages",

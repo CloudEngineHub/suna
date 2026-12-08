@@ -2566,6 +2566,10 @@
   "threads": {
     "title": "Fils",
     "scrollToBottom": "Faire défiler vers le bas",
+    "scrollToLatestAnswer": "{count, plural, =1 {Répondre à la question} other {Répondre aux # questions}}",
+    "scrollToLatestPermission": "Approuver l’action",
+    "scrollToLatestAccess": "Autoriser l’accès",
+    "scrollToLatestWorking": "Aller au plus récent. L’agent travaille",
     "newThread": "Nouveau Fil",
     "sendMessage": "Envoyer un message",
     "placeholder": "Tape ton message...",
