@@ -303,6 +303,7 @@
     "./session/voice/voice-call-card",
     "./theme/wallpapers",
     "./workspace/admin/project-admin-dashboard",
+    "./workspace/admin/simple-settings",
     "./workspace/admin/workspace-settings-rail",
     "./workspace/bots/agent-section-page",
     "./workspace/bots/agent-sections",

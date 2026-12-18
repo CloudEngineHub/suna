@@ -543,6 +543,7 @@
     "./wallpaper-shaders": "./src/primitives/wallpaper-shaders.tsx",
     "./workspace": "./src/workspace/index.ts",
     "./workspace/admin/project-admin-dashboard": "./src/workspace/admin/project-admin-dashboard.tsx",
+    "./workspace/admin/simple-settings": "./src/workspace/admin/simple-settings.ts",
     "./workspace/admin/workspace-settings-rail": "./src/workspace/admin/workspace-settings-rail.tsx",
     "./workspace/bots/agent-section-page": "./src/workspace/bots/agent-section-page.tsx",
     "./workspace/bots/agent-sections": "./src/workspace/bots/agent-sections.ts",
@@ -2661,6 +2662,10 @@
       "./workspace/admin/project-admin-dashboard": {
         "types": "./dist/workspace/admin/project-admin-dashboard.d.ts",
         "import": "./dist/workspace/admin/project-admin-dashboard.js"
+      },
+      "./workspace/admin/simple-settings": {
+        "types": "./dist/workspace/admin/simple-settings.d.ts",
+        "import": "./dist/workspace/admin/simple-settings.js"
       },
       "./workspace/admin/workspace-settings-rail": {
         "types": "./dist/workspace/admin/workspace-settings-rail.d.ts",

@@ -62,7 +62,8 @@ import { AgentPlacePanel, PlaceTitle, useAgentComposer } from './agent-rail/plac
 import { useRailPlace } from './agent-rail/use-rail-place';
 import type { RailPlace } from './agent-rail/place';
 import { newSessionHref } from '../../lib/routes';
-import { isProjectAdminPath } from '../../internal/layout/project-capability-nav';
+import { isWorkspaceSettingsPath } from '../admin/simple-settings';
+import { SidebarSettingsButton } from './sidebar-settings-button';
 import { lazy, memo, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
 const ComputerConnectModal = lazy(() =>
@@ -96,7 +97,6 @@ const CENTERED_COMPOSER_ROUTE = /\/workspaces\/[^/]+(?:\/setup|\/sessions\/[^/]+
 /** Workspace pages whose composer runs to the right edge: chat, DMs, channels, Spaces. */
 const FULL_COMPOSER_ROUTE = /\/workspaces\/[^/]+\/(?:c|chat|dm|spaces)(?:\/.*)?$/;
 /** Workspace settings (`/workspaces/<id>/admin/…`): pages with a Save bar. */
-const SETTINGS_ROUTE = /\/workspaces\/[^/]+\/admin(?:\/.*)?$/;
 
 const openAppsModalFromSidebar = () => useAppsModalStore.getState().setOpen(true);
 
@@ -114,7 +114,8 @@ const FloatingPromoCards = memo(function FloatingPromoCards({
   onOpenDownloadApp?: () => void;
 }) {
   const pathname = useUiPathname();
-  if (SETTINGS_ROUTE.test(pathname)) return null;
+  // No promo cards over any settings page: `/admin/*`, and `/settings/*` (it redirects away when `simple_workspace` is off).
+  if (isWorkspaceSettingsPath(pathname, true)) return null;
   return (
     <ProjectPromoCards
       projectId={projectId}
@@ -399,6 +400,10 @@ function StandardProjectSidebar({
   const handleDrilledNavigate = useCallback(() => {
     if (isMobile) setOpenMobile(false);
   }, [isMobile, setOpenMobile]);
+  // One settings page (`simple_workspace`): a gear before Help opens it, and
+  // the Customize row is gone.
+  const simple = useFeatureFlag(projectId, 'simple_workspace').enabled;
+  const gear = simple ? <SidebarSettingsButton projectId={projectId} onNavigate={handleDrilledNavigate} /> : null;
 
   const newSession = useNewProjectSession(projectId);
   const creatingSession = useIsCreatingProjectSession(projectId);
@@ -619,12 +624,15 @@ function StandardProjectSidebar({
           {spaces ? (
             <>
               <SidebarSpaces projectId={projectId} />
-              {/* Customize is the one row the tabs leave out: last, above the status rows. */}
-              <SidebarGroup className="mt-auto py-0 pt-2">
-                <SidebarMenu>
-                  <ProjectNavItem id="customize" projectId={projectId} />
-                </SidebarMenu>
-              </SidebarGroup>
+              {/* Customize is the one row the tabs leave out: last, above the status rows.
+                  With `simple_workspace` the footer's gear replaces it. */}
+              {simple ? null : (
+                <SidebarGroup className="mt-auto py-0 pt-2">
+                  <SidebarMenu>
+                    <ProjectNavItem id="customize" projectId={projectId} />
+                  </SidebarMenu>
+                </SidebarGroup>
+              )}
             </>
           ) : null}
 
@@ -710,17 +718,26 @@ function StandardProjectSidebar({
                 </Button>
               </Hint>
             ) : null}
+            {gear}
             {help}
           </div>
         </SidebarFooter>
       ) : menuInFooter ? (
-        // The agent switcher or Spaces: the workspace switcher moves here, then Help.
+        // The agent switcher or Spaces: the workspace switcher moves here, then the gear, then Help.
         <SidebarFooter className="flex-row items-center gap-1 pt-0">
           <div className="min-w-0">{menu}</div>
-          {help ? <div className="ml-auto flex shrink-0 items-center gap-0.5">{help}</div> : null}
+          {help || gear ? (
+            <div className="ml-auto flex shrink-0 items-center gap-0.5">
+              {gear}
+              {help}
+            </div>
+          ) : null}
         </SidebarFooter>
-      ) : help ? (
-        <SidebarFooter className="flex-row pt-0 pl-2.5">{help}</SidebarFooter>
+      ) : help || gear ? (
+        <SidebarFooter className="flex-row gap-0.5 pt-0 pl-2.5">
+          {gear}
+          {help}
+        </SidebarFooter>
       ) : null}
 
       <SidebarRail aria-label={t('resize')} title={t('resizeHelp')} />
@@ -750,7 +767,8 @@ function RailedProjectSidebar({
   const sessionsGroupRef = useRef<HTMLDivElement>(null);
   const railPlace = useRailPlace(projectId);
   const [peekPlace, setPeekPlace] = useState<RailPlace | null>(null);
-  const settingsOpen = isProjectAdminPath(pathname);
+  const simple = useFeatureFlag(projectId, 'simple_workspace').enabled;
+  const settingsOpen = isWorkspaceSettingsPath(pathname, simple);
   const [peekSection, setPeekSection] = useState<'home' | 'spaces' | 'customize' | RailPanelPage>('home');
   const preview = useRailPreview(isExpanded);
   const peeking = isExpanded ? preview.on : peek;
@@ -896,6 +914,12 @@ function RailedProjectSidebar({
               // `min-h-8`: the row is as tall as the rail's mark whatever it holds.
               'flex min-h-8 w-full items-center gap-1 px-2',
               !peek && 'kx-titlebar-row kx-titlebar-band-height kx-project-sidebar-titlebar',
+              // Settings: the row has no title (its search leads the panel), so on the
+              // web it would be an empty band above Back. The desktop shell keeps it:
+              // there it is the titlebar band under the window controls.
+              showingSettings &&
+                !agentRail &&
+                '[html:not([data-desktop-platform=macos]):not([data-desktop-titlebar=overlay])_&]:hidden',
             )}
           >
             {agentRail ? (

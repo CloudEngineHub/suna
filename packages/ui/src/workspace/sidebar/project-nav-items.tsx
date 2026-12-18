@@ -149,7 +149,9 @@ function MoreNavItem({ projectId, layout }: { projectId: string; layout: readonl
   const [open, setOpen] = useState(false);
   const menuMounted = useMountAfterOpen(open);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const hidden = layout.filter((e) => e.visibility === 'never' && meta[e.id]);
+  // `simple_workspace`: Customize is the settings gear, never a More row.
+  const simple = useFeatureFlag(projectId, 'simple_workspace').enabled;
+  const hidden = layout.filter((e) => e.visibility === 'never' && meta[e.id] && !(simple && e.id === 'customize'));
 
   const closeSheet = () => {
     if (isMobile) setOpenMobile(false);
@@ -278,8 +280,12 @@ function CustomizeNavEntry({ projectId }: { projectId: string }) {
   // Customize opens Workspace settings on its first row and has no +. Only a
   // settled yes switches: while the flag loads the row stays as without it.
   const v2 = useFeatureFlag(projectId, 'kortix_v2_ux').enabled === true;
+  // One settings page (`simple_workspace`): the gear next to Help (or on the
+  // icon rail) opens it, so there is no Customize row. While the flag loads
+  // the row waits too, so it never shows and then leaves.
+  const simple = useFeatureFlag(projectId, 'simple_workspace');
 
-  if (!access.settled || access.tabs.length === 0) return null;
+  if (simple.enabled || simple.isLoading || !access.settled || access.tabs.length === 0) return null;
   const hasAgents = access.tabs.includes('agent') && !v2;
   const close = () => {
     if (isMobile) setOpenMobile(false);

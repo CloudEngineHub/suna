@@ -103,6 +103,7 @@ import { isDesktop } from '@kortix/ui/internal/lib/desktop';
 import { performSignOut } from '@/lib/auth/perform-sign-out';
 import { isAccountCreationRestricted, isBillingEnabled } from '@/lib/config';
 import { useAdminRole } from '@kortix/ui/internal/hooks/admin/use-admin-role';
+import { isSimpleSettingsPath, simpleSettingsHrefForAdminHref } from '@kortix/ui/workspace/admin/simple-settings';
 import {
   canCreateWorkspace,
 } from '@kortix/ui/workspace/project-selector/project-selector-model';
@@ -1487,6 +1488,9 @@ export function CommandPalette({
         // the same rule the sidebar row and the tab bar follow.
         const tab = activeCapabilityTab(href.split('?')[0]);
         if (tab && !customizeTabSet.has(tab)) continue;
+        // One settings page (`simple_workspace`): a settings section opens on
+        // `/settings/<section>` directly, not through the `/admin` redirect.
+        if (projectFlags.simple_workspace) href = simpleSettingsHrefForAdminHref(href) ?? href;
       }
       if (href?.includes('{accountId}')) {
         if (!activeAccountId) continue;
@@ -2569,7 +2573,11 @@ export function CommandPalette({
           // See resolveSettingsOverlayHref's doc comment for why a stale
           // `/settings/<graduated-or-unknown-tab>` href must fall through
           // to router.push below instead of opening the overlay.
-          const overlayMatch = resolveSettingsOverlayHref(href);
+          // A workspace settings page (`/workspaces/<id>/settings/<section>`,
+          // `simple_workspace`) is a route, not the Preferences overlay.
+          const overlayMatch = isSimpleSettingsPath(href)
+            ? { opensOverlay: false as const }
+            : resolveSettingsOverlayHref(href);
           if (overlayMatch.opensOverlay) {
             // A tab-less `/settings` href resolves to `tab: undefined`, which
             // `openSettings` reads as "keep whatever was last open" — a

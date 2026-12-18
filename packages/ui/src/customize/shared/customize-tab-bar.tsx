@@ -47,6 +47,13 @@ import {
   sectionLabelKey,
 } from '../project-settings/project-admin-sections';
 import { isV2HiddenAdminSection } from '../../workspace/admin/v2-admin-sections';
+import {
+  isSimpleSettingsPath,
+  parseSettingsSection,
+  resolveSettingsTarget,
+  settingsSectionHref,
+  settingsSegmentOf,
+} from '../../workspace/admin/simple-settings';
 import { receivedDenial } from './capability-access-gate';
 
 const InCustomizeFrame = createContext(false);
@@ -75,8 +82,27 @@ export function CustomizeFrame({ projectId, children }: { projectId: string; chi
 function useSettingsCrumb(): { group: string; groupHref: string; page: string } | null {
   const rail = useWorkspaceSettingsRailStore((s) => s.rail);
   const pathname = useUiPathname();
+  const tSidebar = useTranslations('sidebar');
+  const tSettings = useTranslations('workspaces.settings');
   // A rail kept from another workspace names nothing here.
   if (!rail || !pathname?.includes(`/${rail.projectId}/`)) return null;
+  // One settings page (`simple_workspace`): "Settings / <Section>", whatever the row's group.
+  if (isSimpleSettingsPath(pathname)) {
+    const segment = settingsSegmentOf(pathname);
+    // The Drill Rail lists pages: an old section names the page that hosts it.
+    const pageRail = rail.groups.some((group) => group.rows.some((r) => r.tabs));
+    const active = (pageRail ? resolveSettingsTarget(segment)?.page : parseSettingsSection(segment)) ?? rail.active;
+    const row = [...rail.groups, ...(rail.footer ? [rail.footer] : [])]
+      .flatMap((group) => group.rows)
+      .find((r) => r.key === active && !r.linkOut);
+    const settings = { group: tSidebar('settings'), groupHref: settingsSectionHref(rail.projectId) };
+    if (row) return { ...settings, page: row.label };
+    // A page the rail does not list (`kortix_v2_ux` keeps the Agents catalog off it) still names itself.
+    const unlisted = parseProjectAdminSection(settingsSegmentOf(pathname));
+    return unlisted && isV2HiddenAdminSection(unlisted)
+      ? { ...settings, page: tSettings(`sections.${sectionLabelKey(unlisted)}` as never) }
+      : null;
+  }
   const fromUrl = parseProjectAdminSection(pathname?.match(/\/admin\/([^/?#]+)/)?.[1]);
   const active = fromUrl ?? rail.active;
   for (const group of rail.groups) {

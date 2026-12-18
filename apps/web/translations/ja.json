@@ -672,6 +672,7 @@
       "tabsDescription": "セッション、アーティファクト、ページをタイトルバーのタブで開きます。",
       "keyboardTitle": "キーボードショートカット",
       "keyboardDescription": "タブの切り替えとアプリ内のすべてのショートカットに使用される修飾キー。",
+      "languageGroupTitle": "言語とモーション",
       "modifierKey": "修飾キー",
       "quickEntryTitle": "Quick Entry",
       "quickEntryDescription": "どのアプリからでもプロンプトバーを開くショートカット。",
@@ -694,7 +695,9 @@
         "toggleLeftSidebar": "左側のサイドバーを切り替えます",
         "toggleRightSidebar": "右サイドバーを切り替えます",
         "toggleSessionActionPanel": "セッションアクションパネルの切り替え"
-      }
+      },
+      "contextRingTitle": "チャットの記憶を表示",
+      "contextRingDescription": "メッセージ入力欄の横のリングに、エージェントがチャットをどれだけ覚えておけるかが表示されます。"
     },
     "profile": {
       "profilePicture": "プロフィール写真",
@@ -1457,6 +1460,10 @@
         "review_automation": {
           "description": "レビュー待ちの提案された変更を通知します。2 営業日目にセッションを開始した人へ、5 営業日目にはマージできる人にも通知します。最後の操作から約 1 週間、最後のリマインダーから 1 日経っても待機中の変更は却下されます。作業は保持され、再オープンで戻して待機をやり直せます。古さを理由にマージされることはありません。",
           "name": "レビューのリマインダー"
+        },
+        "simple_workspace": {
+          "description": "ワークスペースの設定と個人の環境設定を、/settings の 1 つの設定ページにまとめます。カスタマイズボタンはサイドバーから消え、歯車アイコンで設定が開きます。",
+          "name": "シンプルなワークスペース"
         }
       },
       "channelsSwitch": {
@@ -21918,7 +21925,10 @@
       "fileScopeInvalid": "選んだファイルを使えませんでした。自分のフォルダー内のファイルを選んでください。",
       "fileScopeUnavailable": "このワークスペースではファイルの選択がオフです。再読み込みしてもう一度送信してください。",
       "requestAccess": "アクセスをリクエスト",
-      "requestAccessSent": "リクエスト済み — 付与できる人が決定します"
+      "requestAccessSent": "リクエスト済み — 付与できる人が決定します",
+      "text6b6482a28be8": "グループを検索",
+      "text848b9c5d2fbe": "ロールを検索",
+      "textdf796c655f6f": "新しいグループ"
     },
     "publicShareConfirm": {
       "title": "公開リンクを作成しますか？",
@@ -29392,6 +29402,7 @@
     "settings": {
       "title": "ワークスペースの設定",
       "groups": {
+        "personal": "個人",
         "workspace": "ワークスペース",
         "agents": "エージェント",
         "automation": "自動化",
@@ -29481,6 +29492,7 @@
         "description": "スクリプト、CI、連携用のキー。キーはあなた、エージェント、またはボットとして動作します。すべてのワークスペースを選ばない限り、このワークスペースでのみ使えます。",
         "newKey": "新しいキー",
         "count": "{count, plural, other {# 個のキー}}",
+        "appCount": "{count, plural, other {# 個のアプリ}}",
         "emptyTitle": "API キーがありません",
         "emptyDescription": "スクリプト、CI ジョブ、または連携用のキーを作成します。",
         "actsAs": "実行主体",
@@ -29515,7 +29527,22 @@
         "accessCustomHint": "選択した権限のみ。各権限は、キーの実行主体が行える操作でなければなりません。"
       },
       "searchPlaceholder": "設定を検索",
-      "searchNoResults": "一致する設定はありません"
+      "searchNoResults": "一致する設定はありません",
+      "pages": {
+        "account": "アカウント",
+        "preferences": "環境設定",
+        "connect": "接続",
+        "keys": "キーとシークレット",
+        "security": "セキュリティ"
+      },
+      "tabs": {
+        "keys": "キー",
+        "folders": "フォルダー",
+        "rules": "ルール",
+        "files": "ファイル",
+        "workspace": "ワークスペース",
+        "templates": "テンプレート"
+      }
     },
     "cli": {
       "noWorkspaceTitle": "CLI にサインインするにはワークスペースを作成してください",
@@ -31624,5 +31651,16 @@
       "sent": "リクエスト済み — 付与できる人が決定します",
       "failed": "リクエストを送信できませんでした。"
     }
+  },
+  "sessionSimple": {
+    "memoryTitle": "チャットの記憶",
+    "memoryDescription": "このチャットのうち、エージェントが一度に覚えておける量です。",
+    "showEarlierMessages": "以前のメッセージを表示",
+    "reloadAgentSettings": "エージェント設定を再読み込み",
+    "startFresh": "最初からやり直す",
+    "startFreshTitle": "最初からやり直しますか？",
+    "startFreshDescription": "エージェントはこのチャットの記憶をリセットして、最初からやり直します。詳細が必要なときは以前のメッセージを見返せます。チャットはこのまま残ります。",
+    "myKortixExplained": "My Kortix は Kortix の中のあなた専用のアシスタントです。あなたとして、あなたのアクセス権で動くので、あなたにできることができます。ファイルを読む、接続済みのアプリを使う、ほかのエージェントを実行する、許可があればメンバーを招待したり設定を変えたりする、などです。管理者はワークスペースの設定ファイルでオフにできます。",
+    "usage": "使用状況"
   }
 }

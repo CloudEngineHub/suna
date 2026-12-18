@@ -3,7 +3,7 @@
 import { isMyKortixAgentName, MY_KORTIX_DISPLAY_NAME } from '@kortix/shared';
 import { getProject, primaryAgents, type ProjectConfigSummary } from '@kortix/sdk';
 import { contract, qk, useFeatureFlag, useProjectConfig } from '@kortix/sdk/react';
-import { ChatsCircleIcon, ListChecksIcon, MagnifyingGlassIcon, NavigationArrowIcon, PlusIcon } from '@phosphor-icons/react';
+import { ChatsCircleIcon, GearSixIcon, ListChecksIcon, MagnifyingGlassIcon, NavigationArrowIcon, PlusIcon } from '@phosphor-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, type ReactNode } from 'react';
 
@@ -28,6 +28,7 @@ import { useUiPathname } from '../../../providers/ui-provider';
 import { RAIL_HINT_OFFSET, RailButton } from '../project-rail';
 import { PinnedRailItem, type PinnablePage } from '../rail-pins';
 import { PROJECT_PLACE, samePlace, type RailPlace } from './place';
+import { settingsSectionHref } from '../../admin/simple-settings';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPod|iPhone|iPad/.test(navigator.platform);
 const modSymbol = isMac ? '⌘' : 'Ctrl';
@@ -103,10 +104,13 @@ export function AgentRail({
   const reviewCount = useReviewNeedsYouCount(projectId);
   const openNewAgent = useOpenNewAgent();
   const canCreate = useProjectCan(projectId, PROJECT_ACTIONS.PROJECT_AGENT_WRITE).allowed === true;
+  // One settings page (`simple_workspace`): the gear opens it on General, for everyone (Personal is theirs).
+  const simple = useFeatureFlag(projectId, 'simple_workspace').enabled;
   // `kortix_v2_ux` moves Agents out of Workspace settings (`/admin/agents` opens the Agents grid): open General.
   const v2 = useFeatureFlag(projectId, 'kortix_v2_ux').enabled;
-  const customizeHref =
-    access.settled && access.tabs.length > 0
+  const customizeHref = simple
+    ? settingsSectionHref(projectId, 'general')
+    : access.settled && access.tabs.length > 0
       ? access.tabs.includes('agent') && !v2
         ? adminPath(projectId, 'agents')
         : adminPath(projectId)
@@ -231,12 +235,12 @@ export function AgentRail({
         {help ? <div className="[&_button]:size-8 [&_button]:rounded-lg [&_svg]:size-4.5!">{help}</div> : null}
         {customizeHref ? (
           <RailButton
-            label={t('customize')}
+            label={simple ? t('settings') : t('customize')}
             href={customizeHref}
             current={place.kind === 'project'}
             {...hover(PROJECT_PLACE)}
           >
-            <CustomizeGlyph />
+            {simple ? <GearSixIcon /> : <CustomizeGlyph />}
           </RailButton>
         ) : null}
         <RailButton
