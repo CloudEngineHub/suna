@@ -58,6 +58,18 @@ export interface BotAccess {
   share: boolean;
 }
 
+interface ReviewRule {
+  mode: 'human' | 'agent' | 'automatic';
+  reviewer?: string;
+  instructions?: string;
+}
+
+/** Applies to future requests. Existing merge permissions remain in force. */
+export interface AgentReviewPolicy extends Partial<ReviewRule> {
+  /** An absent default preserves existing merge settings outside these workflows. */
+  workflows?: Record<string, ReviewRule>;
+}
+
 /**
  * Sculptured Pixel Bot avatar configuration stored on `agents.<slug>.avatar`
  * in `kortix.yaml`. Every field is optional and composes with deterministic
@@ -117,6 +129,7 @@ export interface BotAvatar {
 }
 
 export interface Bot {
+  review_policy?: AgentReviewPolicy;
   bot_id: string;
   project_id: string;
   name: string;
@@ -209,6 +222,7 @@ export interface BotCreateInput {
 
 /** Every field optional. `visibility` needs `access.share`. */
 export type BotUpdateInput = Partial<BotCreateInput> & {
+  review_policy?: AgentReviewPolicy;
   /** The full new list of connector slugs the Bot may not use (replaces the old one). */
   blocked_connectors?: string[];
   /** v1: mount the Bot's own Drive folder in its sessions. Needs `access.configure`. */
