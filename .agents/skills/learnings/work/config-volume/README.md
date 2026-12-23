@@ -47,6 +47,10 @@ The task tracker, the decisions and the doc of each phase are on the team's Miro
 - `change_request_automerge`: hidden while auto-merge rolls out (P1.10). After the rollout the permission alone decides and the flag is deleted.
 - `change_request_lifecycle`: the change request rules for agent sessions. A request an agent can fix itself is refused at create (P1.4); one open request per session and the close after 7 days follow (P1.5). Hidden while auto-merge rolls out (P1.10). After the rollout the rules apply to every workspace and the flag is deleted.
 
+## Rollout watch
+
+Before a wider rollout, prod runs a 72-hour watch with no error. [`watch.md`](watch.md) is the runbook for the agent that watches: the 11 `kortix-prod-euc1-config-watch-*` CloudWatch alarms (they notify nobody), the commands that read their state and history, the Logs Insights query behind each metric, and what "72 hours with no error" means.
+
 ## Related
 
 - `concurrent-edits.md`: A5, concurrent edits by agents against GitHub, persons and each other: the matrix with the observed result per case, the tests, bugs B1 (two mounts lose a write) and B2 (a held request names no conflict after a 409), and the manual dev plan.
