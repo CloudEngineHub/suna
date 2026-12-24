@@ -5,6 +5,13 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (upload progress while a send holds the files)
+- `submit(ids, { keepListed: true })` on the prompt attachment controller and `usePromptAttachments`: the
+  handed-off entries stay in `attachments`, marked `submitted`, so a composer that keeps its draft on screen
+  still draws their progress. Without the option nothing changes.
+- A `409 session_already_exists` answer to a session create no longer reaches `onError`; the call still
+  rejects with the `ApiError`. A caller that sends a create again under the id it minted opens that session.
+
 ### Added (ask for a session you may not read)
 - `GrantResourceType` takes `'session'` (level `read`). `getWorkspaceSession` of a session a workspace member may not
   read still answers 404; `requestAccessOf(error)` now returns the ask for it. An allow adds the person to the session's sharing.
