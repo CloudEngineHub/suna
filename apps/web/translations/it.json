@@ -2261,6 +2261,13 @@
       "title": "Sessione non trovata",
       "message": "Questa sessione non è più disponibile oppure non hai accesso ad essa."
     },
+    "private": {
+      "title": "Questa sessione è privata",
+      "message": "Possono aprirla solo le persone con cui è condivisa. Richiedi l’accesso: decide la persona che può condividerla.",
+      "waitingTitle": "In attesa di approvazione",
+      "waitingMessage": "Decide la persona che può condividere questa sessione. Si apre qui dopo l’approvazione.",
+      "denied": "La tua richiesta non è stata approvata. Puoi richiederlo di nuovo."
+    },
     "legacy": {
       "title": "Sessione legacy",
       "message": "Questa conversazione è stata importata da Suna. Ripristina la sessione per caricare la cronologia della chat: i file sono già nel workspace, in legacy/.",
@@ -3934,6 +3941,7 @@
     "arrival": {
       "inProject": "{kind} in {project}",
       "openSession": "Apri sessione",
+      "openReview": "Apri Revisione",
       "openReminders": "Apri cicli",
       "openTriggers": "Apri trigger",
       "openChannels": "Apri canali",
@@ -32014,7 +32022,8 @@
       "command": "Comando",
       "extension": "Estensione",
       "tool": "Strumento",
-      "role": "Ruolo"
+      "role": "Ruolo",
+      "session": "Sessione"
     },
     "levels": {
       "read": "lettura",

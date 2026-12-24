@@ -2261,6 +2261,13 @@
       "title": "Session introuvable",
       "message": "Cette session n’est plus disponible ou vous n’y avez pas accès."
     },
+    "private": {
+      "title": "Cette session est privée",
+      "message": "Seules les personnes avec qui elle est partagée peuvent l’ouvrir. Demandez l’accès : la personne qui peut la partager décide.",
+      "waitingTitle": "En attente d’approbation",
+      "waitingMessage": "La personne qui peut partager cette session décide. Elle s’ouvre ici dès son accord.",
+      "denied": "Votre demande n’a pas été approuvée. Vous pouvez demander à nouveau."
+    },
     "legacy": {
       "title": "Session héritée",
       "message": "Cette conversation a été importée depuis Suna. Restaurez la session pour charger son historique de discussion — ses fichiers se trouvent déjà dans l’espace de travail, sous legacy/.",
@@ -3934,6 +3941,7 @@
     "arrival": {
       "inProject": "{kind} dans {project}",
       "openSession": "Ouvrir la session",
+      "openReview": "Ouvrir Vérifier",
       "openReminders": "Ouvrir les boucles",
       "openTriggers": "Ouvrir les déclencheurs",
       "openChannels": "Ouvrir les canaux",
@@ -32014,7 +32022,8 @@
       "command": "Commande",
       "extension": "Extension",
       "tool": "Outil",
-      "role": "Rôle"
+      "role": "Rôle",
+      "session": "Session"
     },
     "levels": {
       "read": "lecture",
