@@ -261,6 +261,13 @@ The terms fixed before this run asked for a win in both rows with the distant da
 
 In three of the four rounds p99 fell 22%. In the fourth 2% of the calls asked a login again, as after a hold ends, so its p99 is one of those calls. With real models the saving is the same 0.3 s of a longer call.
 
+**The same with a second ChatGPT login.** When another login serves the model, the refused one can still come first in the list the API sends, on every call: seen in prod after another login had joined. The API means to rank it last for 15 minutes; why it did not is not proven. The gateway now leaves a login out for 10 minutes after its refusal while another one can serve. It is left out, not put last: after the other login's usage limit, a late refusal would hide that limit and end a chain that retries only transient failures. Base `e026e0128e`, same stand-ins, 1 s to the serving login's answer assumed, 20/s, 4 alternating rounds of 90 s, no errors, ranges in ms:
+
+| Model call | p50 | p95 | p99 | p99 gain |
+|---|---|---|---|---:|
+| first login refuses, second answers | 1349-1353 to 1050-1053 | 1442-1450 to 1140-1145 | 1458-1469 to 1152-1342 | 8% |
+| one healthy login | 101-102 to 101-102 | 106-109 to 107-111 | 109-118 to 111-116 | none |
+
 **The frames a session's computer sends** (`projects/routes/turn-stream.ts`). Every frame (the runtime's pin, a turn's begin and end, the boot claim) read the box, the box again and then its session, one after another. It is now one read: 2 statements fewer on every kind, `runtime_session` 7 to 5 in the test. Base `b831237c5a`, one sequence of three frames, 5 a second, 40 sessions, 4 alternating rounds of 240 s, ranges in ms:
 
 | Frame | Database | p50 | p99 | p99 gain |
