@@ -112,6 +112,25 @@ describe('session drive files', () => {
     expect(driveReads.at(-1)).toEqual({ driveId: DRIVE, path: '/Users/ana/c.gif' });
   });
 
+  test.each([null, 's1'])('a failed read of the known mounts that session %p cannot make up for is reported, never read from the box', async (sessionId) => {
+    const queryClient = new QueryClient();
+    queryClient.setQueryData(qk.drives.session('p1', 's1'), { drives: [mounts[1]], personal: true });
+    let offline = true;
+    const knownMounts = async () => {
+      if (offline) throw new realSdk.ApiError('Drive is unavailable', { status: 503 });
+      return mounts.slice(0, 1);
+    };
+    undo = setSessionDriveFilesScope({ projectId: 'p1', sessionId, queryClient, knownMounts });
+    for (const path of ['/drives/me/a.gif', 'drives/me/a.gif']) {
+      for (const read of [readFile, readFileAsBlob]) await expect(read(path)).rejects.toMatchObject({ status: 503 });
+    }
+    expect(sandboxReads).toEqual([]);
+    expect(driveReads).toEqual([]);
+    offline = false;
+    await readFileAsBlob('/drives/me/a.gif');
+    expect(driveReads).toEqual([{ driveId: DRIVE, path: '/Users/ana/a.gif' }]);
+  });
+
   test('the published one-argument call resolves against the open session', async () => {
     expect(await sessionDriveFileFor('/drives/me/report.txt')).toBeNull();
     openSession();
